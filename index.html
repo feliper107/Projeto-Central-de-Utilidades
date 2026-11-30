@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Utilidades</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo"> Central de Utilidades</div>
+      <nav class="nav">
+        <a href="#inicio">Início</a>
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="inicio" class="hero">
+      <h1>Central de Utilidades</h1>
+      <p>Ferramentas simples e práticas para resolver situações do dia a dia.</p>
+    </section>
+
+    <section id="ferramentas" class="cards-grid">
+      <article class="card card-blue">
+        <h2>Calculadora de Descontos</h2>
+        <p>Descubra quanto você economiza em uma compra.</p>
+        <button onclick="calcularDesconto()">Calcular Desconto &gt;</button>
+      </article>
+
+      <article class="card card-green">
+        <h2>Calculadora de Parcelas</h2>
+        <p>Calcule o valor das parcelas sem juros.</p>
+        <button onclick="calcularParcelas()">Calcular Parcelas &gt;</button>
+      </article>
+
+      <article class="card card-purple">
+        <h2>Simulador de Investimentos</h2>
+        <p>Simule o crescimento ao longo do tempo.</p>
+        <button onclick="simularInvestimentos()">Simular Investimento &gt;</button>
+      </article>
+
+      <article class="card card-orange">
+        <h2>Divisor de Despesas</h2>
+        <p>Descubra quanto cada pessoa deve pagar.</p>
+        <button onclick="dividirDespesas()">Dividir Despesas &gt;</button>
+      </article>
+    </section>
+  </main>
+
+  <footer id="sobre" class="footer">
+    <p>Central de Utilidades &copy; 2026 - Criado por Felipe R. </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0c1940;
+  color: #f7e70b;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-image: linear-gradient(rgba(62, 75, 95, 0.8), rgba(13, 17, 23, 0.8)), url(Gemini_Generated_Image_aef513aef513aef5.jpg);
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+/* Cabeçalho */
+.header {
+  background-color: #0c1940;
+  border-bottom: 1px solid #f0e2ea;
+  padding: 16px 0;
+  
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #e7f70a;
+  font-weight: 500;
+}
+
+/* Apresentação */
+.hero {
+  padding: 40px 0 30px;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  color: #f7e70b;
+  margin-bottom: 8px;
+}
+
+/* Grade de Cartões (2 colunas) */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #030000;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid #ffffff;
+}
+
+.card h2 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.card button {
+  background-color: #00cc1b;
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.card button:hover {
+  background-color: #0052a3;
+}
+
+/* Cores laterais dos cartões */
+.card-blue { border-left-color: #3b82f6; }
+.card-green { border-left-color: #22c55e; }
+.card-purple { border-left-color: #8b5cf6; }
+.card-orange { border-left-color: #f59e0b; }
+
+/* Área da ferramenta aberta */
+.tool-area {
+  margin-top: 30px;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 20px;
+  color: #cddb0b;
+  font-size: 0.9rem;
+}
