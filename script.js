@@ -34,13 +34,7 @@ function limparFeedback(elementoErro, elementoResultado) {
 function criarParagrafoResultado(texto, destaque = false) {
   const p = document.createElement("p");
   p.textContent = texto;
-  p.style.marginBottom = "6px";
-  if (destaque) {
-    p.style.fontWeight = "700";
-    p.style.fontSize = "1.08rem";
-    p.style.marginTop = "8px";
-    p.style.marginBottom = "0";
-  }
+  p.className = destaque ? "result-highlight" : "result-text";
   return p;
 }
 
@@ -57,10 +51,7 @@ function abrirFerramenta(nomeFerramenta) {
   });
 
   abasFerramentas.forEach((aba) => {
-    const ativa = aba.dataset.tool === nomeFerramenta;
-    aba.style.backgroundColor = ativa ? "#0066cc" : "#f1f5f9";
-    aba.style.color = ativa ? "#ffffff" : "#334155";
-    aba.style.borderColor = ativa ? "#0066cc" : "#cbd5e1";
+    aba.classList.toggle("active", aba.dataset.tool === nomeFerramenta);
   });
 
   if (!toolModal.open) {
@@ -123,7 +114,7 @@ formDesconto.addEventListener("submit", (event) => {
 
   const titulo = document.createElement("h3");
   titulo.textContent = "Resultado do Desconto";
-  titulo.style.marginBottom = "8px";
+  titulo.className = "result-title";
 
   resultadoDesconto.append(
     titulo,
@@ -169,7 +160,7 @@ formParcelas.addEventListener("submit", (event) => {
 
   const titulo = document.createElement("h3");
   titulo.textContent = "Resultado do Parcelamento";
-  titulo.style.marginBottom = "8px";
+  titulo.className = "result-title";
 
   resultadoParcelas.append(
     titulo,
@@ -244,7 +235,7 @@ formInvestimentos.addEventListener("submit", (event) => {
 
   const titulo = document.createElement("h3");
   titulo.textContent = "Resultado da Simulação";
-  titulo.style.marginBottom = "8px";
+  titulo.className = "result-title";
 
   resultadoInvestimentos.append(
     titulo,
@@ -298,40 +289,24 @@ function renderizarListaDespesas() {
 
   despesas.forEach((despesa, indice) => {
     const item = document.createElement("li");
-    item.style.display = "flex";
-    item.style.justifyContent = "space-between";
-    item.style.alignItems = "center";
-    item.style.gap = "10px";
-    item.style.background = "#ffffff";
-    item.style.padding = "8px 10px";
-    item.style.border = "1px solid #e2e8f0";
-    item.style.borderRadius = "6px";
+    item.className = "expense-item";
 
     const info = document.createElement("div");
-    info.style.display = "flex";
-    info.style.justifyContent = "space-between";
-    info.style.flex = "1";
-    info.style.gap = "10px";
+    info.className = "expense-info";
 
     const spanDescricao = document.createElement("span");
     spanDescricao.textContent = `${indice + 1}. ${despesa.descricao}`;
 
     const spanValor = document.createElement("span");
-    spanValor.style.fontWeight = "600";
+    spanValor.className = "expense-value";
     spanValor.textContent = formatarMoeda(despesa.valor);
 
     info.append(spanDescricao, spanValor);
 
     const btnRemover = document.createElement("button");
     btnRemover.type = "button";
+    btnRemover.className = "btn-remove";
     btnRemover.textContent = "Remover";
-    btnRemover.style.background = "#fee2e2";
-    btnRemover.style.color = "#b91c1c";
-    btnRemover.style.border = "none";
-    btnRemover.style.padding = "5px 10px";
-    btnRemover.style.borderRadius = "4px";
-    btnRemover.style.cursor = "pointer";
-    btnRemover.style.fontWeight = "600";
     btnRemover.addEventListener("click", () => {
       despesas.splice(indice, 1);
       renderizarListaDespesas();
@@ -402,14 +377,14 @@ formDividirDespesas.addEventListener("submit", (event) => {
 
   const titulo = document.createElement("h3");
   titulo.textContent = "Resumo da Divisão";
-  titulo.style.marginBottom = "8px";
+  titulo.className = "result-title";
 
   const subtituloDetalhamento = document.createElement("p");
   subtituloDetalhamento.textContent = "Detalhamento das despesas cadastradas:";
-  subtituloDetalhamento.style.marginBottom = "6px";
+  subtituloDetalhamento.className = "result-subtitle";
 
   const listaDetalhamento = document.createElement("ul");
-  listaDetalhamento.style.margin = "0 0 10px 18px";
+  listaDetalhamento.className = "result-expenses-detail";
   despesas.forEach((despesa) => {
     const li = document.createElement("li");
     li.textContent = `${despesa.descricao}: ${formatarMoeda(despesa.valor)}`;

@@ -51,137 +51,137 @@
     </section>
   </main>
 
-  <dialog id="tool-modal" style="margin: auto; padding: 24px; border: 1px solid #cbd5e1; border-radius: 12px; max-width: 540px; width: 92%; box-shadow: 0 10px 30px rgba(0,0,0,0.35); background: #ffffff; color: #1e293b;">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0;">
-      <div role="tablist" aria-label="Navegação entre ferramentas" style="display: flex; flex-wrap: wrap; gap: 6px;">
-        <button type="button" class="tool-tab" data-tool="desconto" style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; cursor: pointer; font-weight: 600;">Descontos</button>
-        <button type="button" class="tool-tab" data-tool="parcelas" style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; cursor: pointer; font-weight: 600;">Parcelas</button>
-        <button type="button" class="tool-tab" data-tool="investimentos" style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; cursor: pointer; font-weight: 600;">Investimentos</button>
-        <button type="button" class="tool-tab" data-tool="despesas" style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; cursor: pointer; font-weight: 600;">Despesas</button>
+  <dialog id="tool-modal" class="tool-modal">
+    <div class="modal-header">
+      <div class="tool-tabs" role="tablist" aria-label="Navegação entre ferramentas">
+        <button type="button" class="tool-tab" data-tool="desconto">Descontos</button>
+        <button type="button" class="tool-tab" data-tool="parcelas">Parcelas</button>
+        <button type="button" class="tool-tab" data-tool="investimentos">Investimentos</button>
+        <button type="button" class="tool-tab" data-tool="despesas">Despesas</button>
       </div>
-      <button type="button" id="btn-fechar-ferramenta" aria-label="Fechar pop-up" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; cursor: pointer; font-weight: 600;">Fechar</button>
+      <button type="button" id="btn-fechar-ferramenta" class="btn-close-modal" aria-label="Fechar pop-up">Fechar</button>
     </div>
 
     <!-- 1. Calculadora de Descontos -->
     <div id="panel-desconto" class="tool-panel hidden">
-      <h2 style="margin-bottom: 6px;">Calculadora de Descontos</h2>
-      <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 16px;">Informe o preço original e o percentual de desconto para ver a economia.</p>
+      <h2>Calculadora de Descontos</h2>
+      <p class="tool-subtitle">Informe o preço original e o percentual de desconto para ver a economia.</p>
 
-      <form id="form-desconto" novalidate style="display: flex; flex-direction: column; gap: 12px;">
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="desconto-preco" style="font-weight: 600; font-size: 0.9rem;">Preço do produto (R$)</label>
-          <input type="number" id="desconto-preco" step="0.01" min="0.01" placeholder="Ex: 150.00" required style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+      <form id="form-desconto" class="tool-form" novalidate>
+        <div class="form-group">
+          <label for="desconto-preco">Preço do produto (R$)</label>
+          <input type="number" id="desconto-preco" step="0.01" min="0.01" placeholder="Ex: 150.00" required>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="desconto-percentual" style="font-weight: 600; font-size: 0.9rem;">Desconto (%)</label>
-          <input type="number" id="desconto-percentual" step="0.1" min="0" max="100" placeholder="Ex: 15" required style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+        <div class="form-group">
+          <label for="desconto-percentual">Desconto (%)</label>
+          <input type="number" id="desconto-percentual" step="0.1" min="0" max="100" placeholder="Ex: 15" required>
         </div>
-        <div style="display: flex; gap: 10px; margin-top: 4px;">
-          <button type="submit" style="background: #0066cc; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">Calcular Desconto</button>
-          <button type="reset" style="background: #e2e8f0; color: #334155; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">Limpar</button>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Calcular Desconto</button>
+          <button type="reset" class="btn-secondary">Limpar</button>
         </div>
       </form>
 
-      <div id="erro-desconto" class="hidden" role="alert" style="margin-top: 14px; padding: 12px; border-radius: 8px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;"></div>
-      <div id="resultado-desconto" class="hidden" style="margin-top: 16px; padding: 14px; border-radius: 8px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d;"></div>
+      <div id="erro-desconto" class="feedback-error hidden" role="alert"></div>
+      <div id="resultado-desconto" class="result-box hidden"></div>
     </div>
 
     <!-- 2. Calculadora de Parcelas -->
     <div id="panel-parcelas" class="tool-panel hidden">
-      <h2 style="margin-bottom: 6px;">Calculadora de Parcelas</h2>
-      <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 16px;">Informe o valor total da compra e a quantidade de parcelas sem juros.</p>
+      <h2>Calculadora de Parcelas</h2>
+      <p class="tool-subtitle">Informe o valor total da compra e a quantidade de parcelas sem juros.</p>
 
-      <form id="form-parcelas" novalidate style="display: flex; flex-direction: column; gap: 12px;">
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="parcelas-valor" style="font-weight: 600; font-size: 0.9rem;">Valor total (R$)</label>
-          <input type="number" id="parcelas-valor" step="0.01" min="0.01" placeholder="Ex: 1200.00" required style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+      <form id="form-parcelas" class="tool-form" novalidate>
+        <div class="form-group">
+          <label for="parcelas-valor">Valor total (R$)</label>
+          <input type="number" id="parcelas-valor" step="0.01" min="0.01" placeholder="Ex: 1200.00" required>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="parcelas-quantidade" style="font-weight: 600; font-size: 0.9rem;">Quantidade de parcelas</label>
-          <input type="number" id="parcelas-quantidade" step="1" min="1" placeholder="Ex: 6" required style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+        <div class="form-group">
+          <label for="parcelas-quantidade">Quantidade de parcelas</label>
+          <input type="number" id="parcelas-quantidade" step="1" min="1" placeholder="Ex: 6" required>
         </div>
-        <div style="display: flex; gap: 10px; margin-top: 4px;">
-          <button type="submit" style="background: #0066cc; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">Calcular Parcelas</button>
-          <button type="reset" style="background: #e2e8f0; color: #334155; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">Limpar</button>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Calcular Parcelas</button>
+          <button type="reset" class="btn-secondary">Limpar</button>
         </div>
       </form>
 
-      <div id="erro-parcelas" class="hidden" role="alert" style="margin-top: 14px; padding: 12px; border-radius: 8px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;"></div>
-      <div id="resultado-parcelas" class="hidden" style="margin-top: 16px; padding: 14px; border-radius: 8px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d;"></div>
+      <div id="erro-parcelas" class="feedback-error hidden" role="alert"></div>
+      <div id="resultado-parcelas" class="result-box hidden"></div>
     </div>
 
     <!-- 3. Simulador de Investimentos -->
     <div id="panel-investimentos" class="tool-panel hidden">
-      <h2 style="margin-bottom: 6px;">Simulador de Investimentos</h2>
-      <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 16px;">Simule o rendimento mensal composto considerando valor inicial e aportes.</p>
+      <h2>Simulador de Investimentos</h2>
+      <p class="tool-subtitle">Simule o rendimento mensal composto considerando valor inicial e aportes.</p>
 
-      <form id="form-investimentos" novalidate style="display: flex; flex-direction: column; gap: 12px;">
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="invest-inicial" style="font-weight: 600; font-size: 0.9rem;">Valor inicial (R$)</label>
-          <input type="number" id="invest-inicial" step="0.01" min="0" placeholder="Ex: 1000.00" required style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+      <form id="form-investimentos" class="tool-form" novalidate>
+        <div class="form-group">
+          <label for="invest-inicial">Valor inicial (R$)</label>
+          <input type="number" id="invest-inicial" step="0.01" min="0" placeholder="Ex: 1000.00" required>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="invest-aporte" style="font-weight: 600; font-size: 0.9rem;">Aporte mensal (R$)</label>
-          <input type="number" id="invest-aporte" step="0.01" min="0" placeholder="Ex: 200.00" required style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+        <div class="form-group">
+          <label for="invest-aporte">Aporte mensal (R$)</label>
+          <input type="number" id="invest-aporte" step="0.01" min="0" placeholder="Ex: 200.00" required>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="invest-taxa" style="font-weight: 600; font-size: 0.9rem;">Taxa de juros mensal (%)</label>
-          <input type="number" id="invest-taxa" step="0.01" min="0" placeholder="Ex: 0.8" required style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+        <div class="form-group">
+          <label for="invest-taxa">Taxa de juros mensal (%)</label>
+          <input type="number" id="invest-taxa" step="0.01" min="0" placeholder="Ex: 0.8" required>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="invest-meses" style="font-weight: 600; font-size: 0.9rem;">Quantidade de meses</label>
-          <input type="number" id="invest-meses" step="1" min="1" placeholder="Ex: 12" required style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+        <div class="form-group">
+          <label for="invest-meses">Quantidade de meses</label>
+          <input type="number" id="invest-meses" step="1" min="1" placeholder="Ex: 12" required>
         </div>
-        <div style="display: flex; gap: 10px; margin-top: 4px;">
-          <button type="submit" style="background: #0066cc; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">Simular Investimento</button>
-          <button type="reset" style="background: #e2e8f0; color: #334155; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">Limpar</button>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Simular Investimento</button>
+          <button type="reset" class="btn-secondary">Limpar</button>
         </div>
       </form>
 
-      <div id="erro-investimentos" class="hidden" role="alert" style="margin-top: 14px; padding: 12px; border-radius: 8px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;"></div>
-      <div id="resultado-investimentos" class="hidden" style="margin-top: 16px; padding: 14px; border-radius: 8px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d;"></div>
+      <div id="erro-investimentos" class="feedback-error hidden" role="alert"></div>
+      <div id="resultado-investimentos" class="result-box hidden"></div>
     </div>
 
     <!-- 4. Divisor de Despesas -->
     <div id="panel-despesas" class="tool-panel hidden">
-      <h2 style="margin-bottom: 6px;">Divisor de Despesas</h2>
-      <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 16px;">Adicione as despesas do grupo e informe quantas pessoas vão dividir.</p>
+      <h2>Divisor de Despesas</h2>
+      <p class="tool-subtitle">Adicione as despesas do grupo e informe quantas pessoas vão dividir.</p>
 
-      <form id="form-adicionar-despesa" novalidate style="display: flex; flex-direction: column; gap: 12px;">
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="despesa-descricao" style="font-weight: 600; font-size: 0.9rem;">Descrição da despesa</label>
-          <input type="text" id="despesa-descricao" placeholder="Ex: Mercado, Pizza, Uber" required style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+      <form id="form-adicionar-despesa" class="tool-form" novalidate>
+        <div class="form-group">
+          <label for="despesa-descricao">Descrição da despesa</label>
+          <input type="text" id="despesa-descricao" placeholder="Ex: Mercado, Pizza, Uber" required>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="despesa-valor" style="font-weight: 600; font-size: 0.9rem;">Valor (R$)</label>
-          <input type="number" id="despesa-valor" step="0.01" min="0.01" placeholder="Ex: 85.50" required style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+        <div class="form-group">
+          <label for="despesa-valor">Valor (R$)</label>
+          <input type="number" id="despesa-valor" step="0.01" min="0.01" placeholder="Ex: 85.50" required>
         </div>
-        <div style="display: flex; gap: 10px; margin-top: 4px;">
-          <button type="submit" style="background: #0066cc; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">Adicionar Despesa</button>
-          <button type="button" id="btn-limpar-despesas" style="background: #e2e8f0; color: #334155; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">Limpar Lista</button>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Adicionar Despesa</button>
+          <button type="button" id="btn-limpar-despesas" class="btn-secondary">Limpar Lista</button>
         </div>
       </form>
 
-      <div id="erro-despesa-item" class="hidden" role="alert" style="margin-top: 14px; padding: 12px; border-radius: 8px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;"></div>
+      <div id="erro-despesa-item" class="feedback-error hidden" role="alert"></div>
 
-      <div style="margin: 18px 0; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
-        <h3 style="font-size: 1rem; margin-bottom: 8px;">Despesas cadastradas</h3>
-        <p id="lista-despesas-vazia" style="color: #64748b; font-size: 0.92rem;">Nenhuma despesa adicionada ainda.</p>
-        <ul id="lista-despesas" class="hidden" style="list-style: none; display: flex; flex-direction: column; gap: 8px;"></ul>
+      <div class="expenses-box">
+        <h3>Despesas cadastradas</h3>
+        <p id="lista-despesas-vazia" class="expenses-empty">Nenhuma despesa adicionada ainda.</p>
+        <ul id="lista-despesas" class="expenses-list hidden"></ul>
       </div>
 
-      <form id="form-dividir-despesas" novalidate style="display: flex; flex-direction: column; gap: 12px;">
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="despesas-pessoas" style="font-weight: 600; font-size: 0.9rem;">Quantidade de pessoas</label>
-          <input type="number" id="despesas-pessoas" step="1" min="1" placeholder="Ex: 4" required style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;">
+      <form id="form-dividir-despesas" class="tool-form" novalidate>
+        <div class="form-group">
+          <label for="despesas-pessoas">Quantidade de pessoas</label>
+          <input type="number" id="despesas-pessoas" step="1" min="1" placeholder="Ex: 4" required>
         </div>
         <div>
-          <button type="submit" style="background: #0066cc; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">Calcular Divisão</button>
+          <button type="submit" class="btn-primary">Calcular Divisão</button>
         </div>
       </form>
 
-      <div id="erro-despesas" class="hidden" role="alert" style="margin-top: 14px; padding: 12px; border-radius: 8px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;"></div>
-      <div id="resultado-despesas" class="hidden" style="margin-top: 16px; padding: 14px; border-radius: 8px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d;"></div>
+      <div id="erro-despesas" class="feedback-error hidden" role="alert"></div>
+      <div id="resultado-despesas" class="result-box hidden"></div>
     </div>
   </dialog>
 
